@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsenic Hub Key</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --ice:#75eaff;
+ --cyan:#20c8ff;
+ --dark:#030a13;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%,#16415e,transparent 60%),
+ linear-gradient(145deg,#020711,#071522,#020711);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+/* BACKGROUND */
+.bg-glow{
+ position:fixed;
+ width:400px;height:400px;
+ border-radius:50%;
+ background:#00bfff25;
+ filter:blur(110px);
+ animation:glow 6s ease-in-out infinite alternate;
+ pointer-events:none;
+}
+@keyframes glow{
+ from{transform:translate(-120px,-80px)}
+ to{transform:translate(120px,100px)}
+}
+
+.snow{
+ position:fixed;
+ top:-30px;
+ color:#b7f5ff;
+ text-shadow:0 0 10px #4bdcff;
+ pointer-events:none;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* LOADING SCREEN */
+.loader{
+ position:fixed;
+ inset:0;
+ z-index:999;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ background:
+ radial-gradient(circle at center,#174766 0%,#071827 42%,#020812 100%);
+ transition:opacity .8s,visibility .8s;
+}
+.loader.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.loader-logo-wrap{
+ width:125px;
+ height:125px;
+ position:relative;
+ display:grid;
+ place-items:center;
+ margin-bottom:35px;
+}
+
+.loader-logo{
+ font-size:88px;
+ font-weight:1000;
+ font-style:normal;
+ color:#d9faff;
+ text-shadow:0 0 20px #43dcff,0 0 45px #00bfff;
+ animation:loaderPulse 2s infinite;
+ z-index:2;
+}
+
+.loader-ring{
+ position:absolute;
+ inset:0;
+ border:2px solid transparent;
+ border-top-color:#b9f8ff;
+ border-right-color:#27caff;
+ border-radius:30px;
+ box-shadow:0 0 20px #35dfff55;
+ animation:loaderSpin 3s linear infinite;
+}
+.loader-ring.second{
+ inset:12px;
+ border-top-color:#35cfff;
+ border-right-color:#b9f8ff;
+ animation-direction:reverse;
+ animation-duration:2s;
+}
+
+@keyframes loaderSpin{
+ to{transform:rotate(360deg)}
+}
+@keyframes loaderPulse{
+ 50%{
+  transform:scale(1.09);
+  text-shadow:0 0 35px #70edff;
+ }
+}
+
+.loader-title{
+ font-size:27px;
+ font-weight:1000;
+ letter-spacing:3px;
+}
+.loader-title span{color:#76eaff}
+
+.loader-subtitle{
+ margin-top:12px;
+ color:#8bbdd2;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.loading-bar{
+ width:210px;
+ height:5px;
+ margin-top:30px;
+ background:#18374d;
+ border-radius:20px;
+ overflow:hidden;
+}
+.loading-fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#19baff,#c5faff);
+ box-shadow:0 0 15px #50eaff;
+ animation:loadingProgress 3s ease forwards;
+}
+@keyframes loadingProgress{to{width:100%}}
+
+.loading-status{
+ color:#78eaff;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:15px;
+}
+
+/* MAIN CARD */
+.card{
+ position:relative;
+ width:91%;
+ max-width:410px;
+ padding:30px 24px;
+ border-radius:27px;
+ background:linear-gradient(145deg,#10283bfa,#06111df7);
+ border:1px solid #65eaff55;
+ box-shadow:
+ 0 0 60px #00bfff20,
+ inset 0 0 30px #55dfff09;
+ backdrop-filter:blur(20px);
+ animation:cardEnter .8s ease;
+}
+@keyframes cardEnter{
+ from{opacity:0;transform:translateY(25px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.card:before{
+ content:"";
+ position:absolute;
+ top:0;left:15%;
+ width:70%;height:1px;
+ background:linear-gradient(90deg,transparent,#a1f5ff,transparent);
+}
+
+/* SMALL TIMER */
+.mini-timer{
+ position:absolute;
+ top:15px;
+ right:15px;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ padding:7px 10px;
+ border:1px solid #54dfff55;
+ background:#061522;
+ border-radius:9px;
+ color:#8cecff;
+ font-size:11px;
+ font-weight:bold;
+ font-variant-numeric:tabular-nums;
+ box-shadow:0 0 15px #20cfff16;
+}
+.clock{
+ font-size:13px;
+ animation:tick 2s infinite;
+}
+@keyframes tick{50%{opacity:.4}}
+
+/* LOGO A - STRAIGHT */
+.logo-wrap{
+ width:100px;
+ height:100px;
+ margin:5px auto 20px;
+ position:relative;
+ display:grid;
+ place-items:center;
+ border-radius:28px;
+ background:linear-gradient(145deg,#15364c,#061522);
+ border:1px solid #70eaff80;
+ box-shadow:
+ 0 0 25px #24cfff45,
+ inset 0 0 25px #37dfff18;
+ animation:logoGlow 3s ease-in-out infinite;
+}
+.logo-wrap:before{
+ content:"";
+ position:absolute;
+ inset:-5px;
+ border-radius:32px;
+ border:2px solid transparent;
+ border-top-color:#a4f5ff;
+ border-right-color:#36cfff;
+ animation:logoRing 4s linear infinite;
+}
+.logo-wrap:after{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:1px solid #b9f7ff55;
+ border-radius:20px;
+}
+.logo{
+ position:relative;
+ z-index:2;
+ font-family:Arial,sans-serif;
+ font-size:72px;
+ font-weight:1000;
+ font-style:normal;
+ transform:none;
+ line-height:1;
+ background:linear-gradient(
+ 180deg,#ffffff 5%,#a8f2ff 45%,#35bde9 100%
+ );
+ background-clip:text;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 12px #45dfff);
+ animation:letterGlow 2.5s ease-in-out infinite;
+}
+@keyframes logoGlow{
+ 50%{
+  box-shadow:0 0 45px #35d9ff80,
+  inset 0 0 30px #42dfff25;
+ }
+}
+@keyframes logoRing{to{transform:rotate(360deg)}}
+@keyframes letterGlow{
+ 50%{filter:drop-shadow(0 0 22px #8cf3ff)}
+}
+
+/* TITLES */
+h1{
+ text-align:center;
+ font-size:26px;
+ letter-spacing:2px;
+}
+h1 span{
+ color:var(--ice);
+ text-shadow:0 0 18px #40dfff;
+}
+.subtitle{
+ text-align:center;
+ color:#88aebe;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:9px;
+}
+
+/* STATUS */
+.status{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ margin:24px 0 20px;
+ color:#81eaff;
+ font-size:10px;
+ letter-spacing:2px;
+}
+.dot{
+ width:7px;
+ height:7px;
+ background:#45eaff;
+ border-radius:50%;
+ box-shadow:0 0 12px #45eaff;
+ animation:blink 1.3s infinite;
+}
+@keyframes blink{50%{opacity:.25}}
+
+/* KEY */
+.section-title{
+ color:#a3cbdc;
+ font-size:11px;
+ letter-spacing:1px;
+ margin-bottom:10px;
+}
+.keybox{
+ padding:16px 12px;
+ border-radius:12px;
+ background:#030b14;
+ border:1px solid #45dfff55;
+ color:#8ceeff;
+ font-size:13px;
+ text-align:center;
+ overflow-wrap:anywhere;
+ line-height:1.6;
+ box-shadow:inset 0 0 20px #16bfff0b;
+}
+
+/* COPY BUTTON */
+button{
+ width:100%;
+ margin-top:19px;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(100deg,#1bb9ed,#a0f2ff);
+ color:#031522;
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:1.5px;
+ cursor:pointer;
+ transition:.3s;
+ box-shadow:0 0 25px #30cfff30;
+}
+button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 35px #42dcff80;
+}
+button:active{transform:scale(.97)}
+
+.footer{
+ text-align:center;
+ color:#567b91;
+ font-size:10px;
+ margin-top:23px;
+ letter-spacing:1px;
+}
+
+/* TOAST */
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,90px);
+ opacity:0;
+ transition:.4s;
+ background:#102c40;
+ border:1px solid #54dfff;
+ color:#b9f6ff;
+ padding:13px 20px;
+ border-radius:12px;
+ font-size:12px;
+ z-index:1000;
+ white-space:nowrap;
+}
+.toast.show{
+ transform:translate(-50%,0);
+ opacity:1;
+}
+
+@media(max-width:380px){
+ .card{padding:27px 19px}
+ h1{font-size:24px}
+ .mini-timer{top:12px;right:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+<div id="snow"></div>
+
+<!-- LOADING -->
+<div class="loader" id="loader">
+ <div class="loader-logo-wrap">
+  <div class="loader-ring"></div>
+  <div class="loader-ring second"></div>
+  <div class="loader-logo">A</div>
+ </div>
+
+ <div class="loader-title">
+  ARSENIC <span>HUB</span>
+ </div>
+
+ <div class="loader-subtitle">
+  WELCOME TO ICE BLUE SYSTEM
+ </div>
+
+ <div class="loading-bar">
+  <div class="loading-fill"></div>
+ </div>
+
+ <div class="loading-status" id="loadStatus">
+  INITIALIZING...
+ </div>
+</div>
+
+<!-- KEY MENU -->
+<div class="card">
+
+ <div class="mini-timer">
+  <span class="clock">◷</span>
+  <span id="timer">24:00:00</span>
+ </div>
+
+ <div class="logo-wrap">
+  <div class="logo">A</div>
+ </div>
+
+ <h1>ARSENIC <span>HUB</span></h1>
+ <div class="subtitle">ICE BLUE KEY SYSTEM</div>
+
+ <div class="status">
+  <span class="dot"></span>
+  SYSTEM ONLINE
+ </div>
+
+ <div class="section-title">YOUR PERSONAL KEY</div>
+
+ <div class="keybox" id="key">Loading...</div>
+
+ <button onclick="copyKey()" id="copyBtn">
+  ❄ COPY KEY
+ </button>
+
+ <div class="footer">
+  ARSENIC HUB © 2026 • ICE EDITION
+ </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PREFIX="ArsenicHubKey";
+const SUFFIX="sh";
+const DURATION=24*60*60*1000;
+
+let keyData;
+
+/* GENERATE KEY */
+function generateKey(){
+ const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+ let middle="";
+
+ for(let i=0;i<28;i++){
+  middle+=chars[Math.floor(Math.random()*chars.length)];
+ }
+
+ return PREFIX+middle+SUFFIX;
+}
+
+/* CREATE NEW KEY */
+function createNewKey(){
+ keyData={
+  key:generateKey(),
+  expiresAt:Date.now()+DURATION
+ };
+
+ localStorage.setItem(
+  "arsenic_ice_key",
+  JSON.stringify(keyData)
+ );
+
+ document.getElementById("key").textContent=keyData.key;
+}
+
+/* LOAD SAVED KEY */
+function initialize(){
+ try{
+  keyData=JSON.parse(localStorage.getItem("arsenic_ice_key"));
+ }catch(e){
+  keyData=null;
+ }
+
+ if(
+  !keyData ||
+  typeof keyData.key!=="string" ||
+  !keyData.key.startsWith(PREFIX) ||
+  !keyData.key.endsWith(SUFFIX) ||
+  !Number.isFinite(keyData.expiresAt) ||
+  keyData.expiresAt<=Date.now()
+ ){
+  createNewKey();
+ }else{
+  document.getElementById("key").textContent=keyData.key;
+ }
+}
+
+/* 24 HOUR TIMER */
+function updateTimer(){
+ let remaining=keyData.expiresAt-Date.now();
+
+ if(remaining<=0){
+  createNewKey();
+  remaining=DURATION;
+  showToast("❄ NEW KEY GENERATED!");
+ }
+
+ const h=Math.floor(remaining/3600000);
+ const m=Math.floor(remaining%3600000/60000);
+ const s=Math.floor(remaining%60000/1000);
+
+ document.getElementById("timer").textContent=
+ [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+/* COPY KEY */
+async function copyKey(){
+ try{
+  await navigator.clipboard.writeText(keyData.key);
+
+  showToast("✓ KEY COPIED SUCCESSFULLY!");
+
+  const btn=document.getElementById("copyBtn");
+  btn.textContent="✓ COPIED!";
+
+  setTimeout(()=>{
+   btn.textContent="❄ COPY KEY";
+  },1800);
+
+ }catch(e){
+  showToast("PLEASE COPY KEY MANUALLY");
+ }
+}
+
+/* NOTIFICATION */
+function showToast(msg){
+ const toast=document.getElementById("toast");
+ toast.textContent=msg;
+ toast.classList.add("show");
+
+ setTimeout(()=>{
+  toast.classList.remove("show");
+ },2200);
+}
+
+/* LOADING STATUS */
+const messages=[
+ "INITIALIZING...",
+ "LOADING ICE EFFECTS...",
+ "PREPARING ARSENIC HUB...",
+ "SYSTEM READY!"
+];
+
+let index=0;
+
+const statusInterval=setInterval(()=>{
+ index++;
+
+ if(index<messages.length){
+  document.getElementById("loadStatus").textContent=
+   messages[index];
+ }
+},700);
+
+/* INITIALIZE */
+initialize();
+updateTimer();
+
+setInterval(updateTimer,1000);
+
+/* LOADING TRANSITION */
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  clearInterval(statusInterval);
+  document.getElementById("loadStatus").textContent=
+   "SYSTEM READY!";
+
+  document.getElementById("loader").classList.add("hide");
+ },3200);
+});
+
+/* SNOW PARTICLES */
+for(let i=0;i<45;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.fontSize=(8+Math.random()*13)+"px";
+ snow.style.animationDuration=(5+Math.random()*10)+"s";
+ snow.style.animationDelay=(-Math.random()*12)+"s";
+
+ document.getElementById("snow").appendChild(snow);
+}
+</script>
+
+</body>
+</html>
